@@ -63,6 +63,16 @@ function App() {
     setHasOnboarded(true);                 // 3. flip the switch: onboarding is over
   }
 
+  function handleBack() {
+    if (step > 1) {
+      setStep(step - 1);
+    }
+  }
+
+  const progress = Math.round((step) / 7 * 100); // calculate progress percentage based on current step
+
+
+
   return (
     <div className="min-h-screen bg-zinc-100 pb-24 px-4">
 
@@ -71,11 +81,11 @@ function App() {
           the seven lines so one condition can guard all of them. */}
       {!hasOnboarded && (
         <>
-          {step === 1 && <SexQuestion profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} />}
-          {step === 2 && <WorkoutsQuestion profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} />}
-          {step === 3 && <NumberQuestion title="What is your height?" field="height" UserUnit="cm" min={60} max={243} profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} />}
-          {step === 4 && <NumberQuestion title="What is your weight?" field="weight" UserUnit="kg" min={20} max={360} profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} />}
-          {step === 5 && <NumberQuestion title="What is your age?" field="age" UserUnit="years" min={1} max={150} profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} />}
+          {step === 1 && <SexQuestion profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} progress={progress} />}
+          {step === 2 && <WorkoutsQuestion profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} progress={progress} onBack={handleBack} />}
+          {step === 3 && <NumberQuestion title="What is your height?" field="height" UserUnit="cm" min={60} max={243} profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} progress={progress} onBack={handleBack} />}
+          {step === 4 && <NumberQuestion title="What is your weight?" field="weight" UserUnit="kg" min={20} max={360} profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} progress={progress} onBack={handleBack} />}
+          {step === 5 && <NumberQuestion title="What is your age?" field="age" UserUnit="years" min={1} max={150} profile={profile} setProfile={setProfile} onContinue={() => setStep(step + 1)} progress={progress} onBack={handleBack} />}
           {/* Step 6: Maintain finishes right away, Lose/Gain go on to step 7 */}
           {step === 6 && <GoalQuestion profile={profile} setProfile={setProfile} onContinue={() => {
             if (profile.goal === "maintain") {

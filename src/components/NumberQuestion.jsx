@@ -1,11 +1,15 @@
 import OnboardingLayout from "./OnboardingLayout";
 
-function NumberQuestion({ title, field, UserUnit, min, max, profile, setProfile, onContinue }) {
+function NumberQuestion({ title, field, UserUnit, min, max, profile, setProfile, onContinue, progress, onBack }) {
   const value = profile[field];
   const isValid = value !== "" && Number(value) >= min && Number(value) <= max;
 
   return (
     <OnboardingLayout
+      onBack={onBack}
+
+      progress={progress}
+
       title={title}
       subtitle="This will be taken into account when calculating your daily nutrition goals."
       canContinue={isValid}
