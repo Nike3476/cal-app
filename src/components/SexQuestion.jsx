@@ -10,12 +10,39 @@ function SexQuestion({ profile, setProfile, onContinue, progress, onBack }) {
       progress={progress}
       onBack={onBack}
     >
-      <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={() => setProfile((prev) => ({ ...prev, gender: "male" }))}>
-        Male
-      </button>
-      <button className="bg-pink-500 text-white px-4 py-2 rounded ml-2" onClick={() => setProfile((prev) => ({ ...prev, gender: "female" }))}>
-        Female
-      </button>
+      <div className="flex flex-col gap-3">
+  <button
+    onClick={() => setProfile((prev) => ({ ...prev, gender: "male" }))}
+    className={`flex items-center justify-between w-full h-16 px-5 rounded-2xl bg-white border-2 font-medium ${
+      profile.gender === "male" ? "border-zinc-900" : "border-zinc-200"
+    }`}
+  >
+    Male
+    <span
+      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+        profile.gender === "male" ? "border-zinc-900" : "border-zinc-300"
+      }`}
+    >
+      {profile.gender === "male" && <span className="w-2.5 h-2.5 rounded-full bg-zinc-900"></span>}
+    </span>
+  </button>
+
+  <button
+    onClick={() => setProfile((prev) => ({ ...prev, gender: "female" }))}
+    className={`flex items-center justify-between w-full h-16 px-5 rounded-2xl bg-white border-2 font-medium ${
+      profile.gender === "female" ? "border-zinc-900" : "border-zinc-200"
+    }`}
+  >
+    Female
+    <span
+      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+        profile.gender === "female" ? "border-zinc-900" : "border-zinc-300"
+      }`}
+    >
+      {profile.gender === "female" && <span className="w-2.5 h-2.5 rounded-full bg-zinc-900"></span>}
+    </span>
+  </button>
+</div>
     </OnboardingLayout>
   );
 }

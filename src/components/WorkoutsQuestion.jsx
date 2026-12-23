@@ -10,15 +10,64 @@ function WorkoutsQuestion({ profile, setProfile, onContinue, progress, onBack })
       progress={progress}
       onBack={onBack}
     >
-      <button className="bg-blue-500 text-white px-4 py-2 rounded" onClick={() => setProfile((prev) => ({ ...prev, activity: "light" }))}>
-        0–2 workouts · Lightly Active
-      </button>
-      <button className="bg-green-500 text-white px-4 py-2 rounded ml-2" onClick={() => setProfile((prev) => ({ ...prev, activity: "moderate" }))}>
-        3–5 workouts · Moderately Active
-      </button>
-      <button className="bg-yellow-500 text-white px-4 py-2 rounded ml-2" onClick={() => setProfile((prev) => ({ ...prev, activity: "veryActive" }))}>
-        6+ workouts · Very Active
-      </button>
+      <div className="flex flex-col gap-3">
+  <button
+    onClick={() => setProfile((prev) => ({ ...prev, activity: "light" }))}
+    className={`flex items-center justify-between w-full h-16 px-5 rounded-2xl bg-white border-2 font-medium text-left ${
+      profile.activity === "light" ? "border-zinc-900" : "border-zinc-200"
+    }`}
+  >
+    <span>
+      0–2 workouts
+      <span className="block text-sm font-normal text-zinc-500">Lightly Active</span>
+    </span>
+    <span
+      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+        profile.activity === "light" ? "border-zinc-900" : "border-zinc-300"
+      }`}
+    >
+      {profile.activity === "light" && <span className="w-2.5 h-2.5 rounded-full bg-zinc-900"></span>}
+    </span>
+  </button>
+
+  <button
+    onClick={() => setProfile((prev) => ({ ...prev, activity: "moderate" }))}
+    className={`flex items-center justify-between w-full h-16 px-5 rounded-2xl bg-white border-2 font-medium text-left ${
+      profile.activity === "moderate" ? "border-zinc-900" : "border-zinc-200"
+    }`}
+  >
+    <span>
+      3–5 workouts
+      <span className="block text-sm font-normal text-zinc-500">Moderately Active</span>
+    </span>
+    <span
+      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+        profile.activity === "moderate" ? "border-zinc-900" : "border-zinc-300"
+      }`}
+    >
+      {profile.activity === "moderate" && <span className="w-2.5 h-2.5 rounded-full bg-zinc-900"></span>}
+    </span>
+  </button>
+
+  <button
+    onClick={() => setProfile((prev) => ({ ...prev, activity: "veryActive" }))}
+    className={`flex items-center justify-between w-full h-16 px-5 rounded-2xl bg-white border-2 font-medium text-left ${
+      profile.activity === "veryActive" ? "border-zinc-900" : "border-zinc-200"
+    }`}
+  >
+    <span>
+      6+ workouts
+      <span className="block text-sm font-normal text-zinc-500">Very Active</span>
+    </span>
+    <span
+      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+        profile.activity === "veryActive" ? "border-zinc-900" : "border-zinc-300"
+      }`}
+    >
+      {profile.activity === "veryActive" && <span className="w-2.5 h-2.5 rounded-full bg-zinc-900"></span>}
+    </span>
+  </button>
+</div>
     </OnboardingLayout>
   );
 }
